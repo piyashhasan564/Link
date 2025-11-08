@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All InfoZone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2E5C80;
+            --secondary: #6E1658;
+            --accent: #7209b7;
+            --success: #4cc9f0;
+            --info: #4895ef;
+            --warning: #f72585;
+            --danger: #e63946;
+            --light: #f8f9f5;
+            --dark: #212529;
+            --bg-light: #f0f2f5;
+            --text-light: #979256;
+            --bg-dark: #121212;
+            --text-dark: #e4e6eb;
+            --sidebar-width: 250px;
+            --topbar-height: 70px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .dark-mode {
+            --bg-light: #1a1d21;
+            --text-light: #e4e6eb;
+            --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            @font-face {
+  font-family: "Midfielder";
+  src: url("fonts/Midfielder.woff2") format("woff2"),
+       url("fonts/Midfielder.woff") format("woff"),
+       url("fonts/Midfielder.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+} 
+
+        body {
+            background: var(--bg-light);
+            color: var(--text-light);
+            transition: var(--transition);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* ============== NEW LOGIN PAGE STYLES ============== */
+        #login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+            background: var(--bg-light);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .login-container .form-group {
+            text-align: left;
+        }
+        
+        #login-error {
+            color: var(--danger);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            height: 20px;
+        }
+        
+        .login-container .btn-3d {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 5px rgba(76, 201, 240, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(76, 201, 240, 0.6); }
+            100% { box-shadow: 0 0 5px rgba(76, 201, 240, 0.2); }
+        }
+
+        /* 3D Effects & Enhanced Buttons */
+        .card-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-3d {
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-3d:hover {
+            transform: translateY(-5px) translateZ(10px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-3d:active {
+            transform: translateY(2px) translateZ(0);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Layout */
+        #admin-panel {
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--topbar-height);
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            z-index: 1000;
+            box-shadow: var(--box-shadow);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-info {
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .logout-btn:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(30deg) scale(1.1);
+        }
+
+        .main-container {
+            display: flex;
+            margin-top: var(--topbar-height);
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--topbar-height));
+            background-color: var(--bg-light);
+            box-shadow: var(--box-shadow);
+            position: fixed;
+            left: 0;
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 999;
+            padding: 1rem 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            position: relative;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            border-left: 4px solid var(--primary);
+            color: var(--primary);
+            padding-left: 1.8rem;
+        }
+
+        .sidebar-menu a.active {
+            background-color: var(--primary);
+            color: white;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .sidebar-menu i {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .content {
+            flex: 1;
+            padding: 2rem;
+            margin-left: var(--sidebar-width);
+            transition: var(--transition);
+        }
+
+        .content-full {
+            margin-left: 0;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            animation: pulseGlow 2s infinite;
+        }
+
+        .stat-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .stat-card .count {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-light);
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .info-table th,
+        .info-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .info-table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .info-table tr:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        .action-buttons button, .open-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .open-btn {
+            color: var(--success);
+            padding: 5px 10px;
+            border: 1px solid var(--success);
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .open-btn:hover {
+            background-color: var(--success);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .action-buttons button:hover {
+            transform: scale(1.2);
+        }
+
+        .edit-btn {
+            color: var(--info);
+        }
+
+        .delete-btn {
+            color: var(--danger);
+        }
+
+        .form-container {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .search-page-container {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .search-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+
+        .search-controls select {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .search-controls input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .search-controls button {
+            padding: 0.8rem 1.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .developer-info {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .developer-info p {
+             margin: 2px 0;
+        }
+        
+        .contact-us h3 {
+            margin-bottom: 1rem;
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.2);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            word-wrap: break-word;
+        }
+
+        .modal-body {
+            text-align: left;
+            margin-bottom: 1.5rem;
+            max-height: 60vh;
+            overflow-y: auto;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .modal-body .link-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(0,0,0,0.1);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .modal-body .link-container span {
+             flex: 1;
+             text-align: left;
+             overflow-wrap: break-word;
+             word-break: break-all;
+        }
+
+        .copy-btn {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid var(--primary);
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+        }
+
+        .close-modal {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: #c82333;
+        }
+
+        .phone-input-group, .social-input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .phone-input-group input, .social-input-group input {
+            flex: 1;
+        }
+        .add-phone-btn, .remove-phone-btn, .add-social-btn, .remove-social-btn {
+            width: auto;
+            padding: 8px 15px !important;
+            margin-left: 10px;
+            min-width: 40px;
+        }
+        .remove-phone-btn, .remove-social-btn {
+            background: var(--danger) !important;
+        }
+        
+        @media (max-width: 992px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar-open { transform: translateX(0); box-shadow: 0 0 20px rgba(0,0,0,0.2); }
+            .content { margin-left: 0; }
+            .sidebar-toggle { display: block; }
+        }
+        
+        @media (max-width: 768px) {
+            .content { padding: 1rem; }
+            .stats-container { grid-template-columns: 1fr; }
+            .search-controls { flex-direction: column; align-items: stretch; }
+            .topbar h2 { font-size: 1.2rem; }
+            .info-table { box-shadow: none; background: none; }
+            .info-table thead { display: none; }
+            .info-table tr { display: block; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: var(--border-radius); padding: 1rem; background-color: var(--bg-light); box-shadow: var(--box-shadow); }
+            .info-table td { display: flex; justify-content: space-between; align-items: center; text-align: right; border-bottom: 1px solid #eee; padding: 0.8rem 0.5rem; }
+            .info-table td:last-child { border-bottom: none; }
+            .info-table td::before { content: attr(data-label); font-weight: 600; text-align: left; padding-right: 1rem; color: var(--primary); }
+            .action-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .topbar { padding: 0 1rem; }
+            .form-container, .search-page-container { padding: 1.5rem; }
+            .modal-content { padding: 1.5rem; }
+            h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====================================================== -->
+    <!-- ================ NEW LOGIN PAGE ====================== -->
+    <!-- ====================================================== -->
+    <div id="login-page">
+        <div class="login-container">
+            <h2>Login Now</h2>
+            <p id="login-error"></p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-3d">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Initially hidden) -->
+    <div id="admin-panel" style="display: none;">
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2>All InfoZone</h2>
+            </div>
+            <div class="topbar-right">
+                <span class="user-info" id="user-display"></span>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="logout-btn" id="logout-button">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" data-page="dashboard"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" data-page="search"><i class="fas fa-search"></i> Search</a></li>
+                    <li><a href="#" data-page="add-info"><i class="fas fa-plus-circle"></i> Add Info</a></li>
+                    <li><a href="#" data-page="all-category-info"><i class="fas fa-list"></i> All Category Info</a></li>
+                    <li><a href="#" data-page="add-contact"><i class="fas fa-user-plus"></i> Add Contact</a></li>
+                    <li><a href="#" data-page="all-contacts"><i class="fas fa-address-book"></i> All Contacts</a></li>
+                </ul>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content" id="content">
+                <!-- Home Page (Dashboard) -->
+                <div class="page-content" id="dashboard-page">
+                    <h2>Dashboard</h2>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h3>Total Info</h3>
+                            <div class="count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Text Info</h3>
+                            <div class="count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Link Info</h3>
+                            <div class="count">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Contacts</h3>
+                            <div class="count">0</div>
+                        </div>
+                    </div>
+
+                    <h3>Recent Information</h3>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>UID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>File</th>
+                                <th>Date Added</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-info-table">
+                        </tbody>
+                    </table>
+                    
+                    <h3>Recent Contacts</h3>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone Number</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-contacts-table">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Search Page -->
+                <div class="page-content" id="search-page" style="display: none;">
+                    <h2>Search Information</h2>
+                    <div class="search-page-container card-3d">
+                        <div class="search-controls">
+                            <select id="search-category">
+                                <option value="all">All</option>
+                                <option value="text">Text Info</option>
+                                <option value="link">Link Info</option>
+                                <option value="contacts">Contacts</option>
+                            </select>
+                            <input type="text" id="search-keyword" placeholder="Search by UID, Title, Name, Phone etc...">
+                            <button class="btn-3d" id="search-button"><i class="fas fa-search"></i> Search</button>
+                        </div>
+                        
+                        <div id="search-results">
+                            <table class="info-table">
+                                <thead id="search-results-thead">
+                                </thead>
+                                <tbody id="search-results-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Info Page -->
+                <div class="page-content" id="add-info-page" style="display: none;">
+                    <h2>Add New Information</h2>
+                    <div class="form-container card-3d">
+                        <form id="add-info-form">
+                            <div class="form-group">
+                                <label for="info-category">Category </label>
+                                <select id="info-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="text">Text Info</option>
+                                    <option value="link">Link Info</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="info-title">Title </label>
+                                <input type="text" id="info-title" placeholder="Enter title" required>
+                            </div>
+                            <div class="form-group" id="text-upload-group">
+                                <label for="info-content">Text Content</label>
+                                <textarea id="info-content" placeholder="Enter your text content here..."></textarea>
+                            </div>
+                            <div class="form-group" id="link-upload-group" style="display: none;">
+                                <label for="info-link">Website/Link</label>
+                                <input type="url" id="info-link" placeholder="https://example.com">
+                            </div>
+                            <button type="submit" class="btn-3d">Add Information</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- All Category Info Page -->
+                <div class="page-content" id="all-category-info-page" style="display: none;">
+                    <h2>All Category Information</h2>
+                    <div class="category-filters">
+                        <button class="btn-3d filter-btn active" data-category="all">All</button>
+                        <button class="btn-3d filter-btn" data-category="text">Text Info</button>
+                        <button class="btn-3d filter-btn" data-category="link">Link Info</button>
+                    </div>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>UID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>File</th>
+                                <th>Date Added</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-info-table">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Add Contact Page -->
+                <div class="page-content" id="add-contact-page" style="display: none;">
+                    <h2>Add New Contact</h2>
+                    <div class="form-container card-3d">
+                        <form id="add-contact-form">
+                            <div class="form-group">
+                                <label for="contact-name">Name </label>
+                                <input type="text" id="contact-name" placeholder="Enter full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number(s)</label>
+                                <div id="phone-numbers-container">
+                                    <div class="phone-input-group">
+                                        <input type="tel" class="contact-phone" placeholder="Enter phone number" required>
+                                        <button type="button" class="add-phone-btn btn-3d">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email </label>
+                                <input type="email" id="contact-email" placeholder="Enter email address">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-address">Address </label>
+                                <textarea id="contact-address" placeholder="Enter full address"></textarea>
+                            </div>
+                            <!-- NEW: Social Link Section -->
+                            <div class="form-group">
+                                <label>Social Link(s)</label>
+                                <div id="social-links-container">
+                                    <div class="social-input-group">
+                                        <input type="url" class="contact-social" placeholder="Enter social media link">
+                                        <button type="button" class="add-social-btn btn-3d">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-3d">Add Contact</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- All Contacts Page -->
+                <div class="page-content" id="all-contacts-page" style="display: none;">
+                    <h2>All Contacts Information</h2>
+                    <table class="info-table">
+                        <!-- MODIFIED: Table Header -->
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Date</th>
+                                <th>File</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-contacts-table">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="developer-info">
+                <p>Developer by 🌟 PIYASH 🌟</p>
+                <p>OF</p>
+                <p>PARVEZZ Group</p>
+            </div>
+            <div class="contact-us">
+                <h3>Contact Us</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/piyashhasan.Phn" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/+8801325428923" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                   </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Info Modal -->
+    <div class="modal" id="info-modal">
+        <div class="modal-content">
+            <div class="modal-header" id="info-modal-header">
+                <h2>Title Here</h2>
+            </div>
+            <div class="modal-body" id="info-modal-body">
+            </div>
+            <button class="close-modal" id="close-info-modal">Close</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // =========================================================================
+        // ============== আপনার নিজের ফায়ারবেস কনফিগ এখানে পেস্ট করুন ================
+        // =========================================================================
+     const firebaseConfig = {
+      apiKey: "AIzaSyAXSLgGP_fEOblHAqf1bGU5ENkUckmPnm4",
+      authDomain: "all-info-f4fd6.firebaseapp.com",
+      projectId: "all-info-f4fd6",
+      storageBucket: "all-info-f4fd6.firebasestorage.app",
+      messagingSenderId: "622193874862",
+      appId: "1:622193874862:web:aff830d0cfa9b93b875a3f"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Elements
+        const loginPage = document.getElementById('login-page');
+        const adminPanel = document.getElementById('admin-panel');
+        const loginForm = document.getElementById('login-form');
+        const loginEmail = document.getElementById('login-email');
+        const loginPassword = document.getElementById('login-password');
+        const loginError = document.getElementById('login-error');
+        const logoutButton = document.getElementById('logout-button');
+        const userDisplay = document.getElementById('user-display');
+        
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const themeToggle = document.getElementById('theme-toggle');
+        const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+        const pageContents = document.querySelectorAll('.page-content');
+        const infoCategory = document.getElementById('info-category');
+        const textUploadGroup = document.getElementById('text-upload-group');
+        const linkUploadGroup = document.getElementById('link-upload-group');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const addInfoForm = document.getElementById('add-info-form');
+        const addContactForm = document.getElementById('add-contact-form');
+        const searchButton = document.getElementById('search-button');
+        const searchCategory = document.getElementById('search-category');
+        const searchKeyword = document.getElementById('search-keyword');
+        
+        const infoModal = document.getElementById('info-modal');
+        const closeInfoModalBtn = document.getElementById('close-info-modal');
+        const infoModalHeader = document.getElementById('info-modal-header');
+        const infoModalBody = document.getElementById('info-modal-body');
+        const phoneNumbersContainer = document.getElementById('phone-numbers-container');
+        const socialLinksContainer = document.getElementById('social-links-container'); 
+
+        let categories = [
+            { name: 'Text Info', value: 'text' },
+            { name: 'Link Info', value: 'link' }
+        ];
+        let allInformation = [];
+        let allContacts = [];
+        let editingDocId = null; 
+        
+        // =========================================================================
+        // ==================== FIREBASE AUTHENTICATION LOGIC ======================
+        // =========================================================================
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                showAdminPanel(user);
+                fetchDataFromFirestore();
+            } else {
+                showLoginPage();
+            }
+        });
+
+        loginForm.addEventListener('submit', e => {
+            e.preventDefault();
+            loginError.textContent = '';
+            auth.signInWithEmailAndPassword(loginEmail.value, loginPassword.value)
+                .catch(error => {
+                    loginError.textContent = error.message;
+                });
+        });
+
+        logoutButton.addEventListener('click', () => auth.signOut());
+
+        function showAdminPanel(user) {
+            loginPage.style.display = 'none';
+            adminPanel.style.display = 'block';
+            userDisplay.textContent = user.email;
+        }
+
+        function showLoginPage() {
+            loginPage.style.display = 'flex';
+            adminPanel.style.display = 'none';
+        }
+        
+        // =========================================================================
+        // ======================= NEW UID GENERATOR ===============================
+        // =========================================================================
+        async function getNextId(counterName) {
+            const user = auth.currentUser;
+            if (!user) throw new Error("User not logged in");
+            
+            const counterRef = db.collection('users').doc(user.uid).collection('counters').doc(counterName);
+
+            return db.runTransaction(async (transaction) => {
+                const counterDoc = await transaction.get(counterRef);
+                let newId;
+                if (!counterDoc.exists) {
+                    newId = 1000;
+                } else {
+                    newId = counterDoc.data().currentId + 1;
+                }
+                transaction.set(counterRef, { currentId: newId });
+                return newId;
+            });
+        }
+
+
+        // =========================================================================
+        // ======================= FIREBASE DATA LOGIC =======================
+        // =========================================================================
+
+        async function fetchDataFromFirestore() {
+            const user = auth.currentUser;
+            if (!user) return;
+
+            allInformation = [];
+            allContacts = [];
+
+            const infoSnapshot = await db.collection('users').doc(user.uid).collection('informations').orderBy('createdAt', 'desc').get();
+            infoSnapshot.forEach(doc => {
+                allInformation.push({ id: doc.id, ...doc.data() });
+            });
+
+            const contactSnapshot = await db.collection('users').doc(user.uid).collection('contacts').orderBy('createdAt', 'desc').get();
+            contactSnapshot.forEach(doc => {
+                allContacts.push({ id: doc.id, ...doc.data() });
+            });
+
+            renderAllData();
+        }
+
+        function renderAllData() {
+            updateDashboardTables();
+            updateCounts();
+            
+            const allInfoTable = document.getElementById('all-info-table');
+            allInfoTable.innerHTML = '';
+            allInformation.forEach(info => addInfoToTable(info, 'all-info-table'));
+            
+            const allContactsTable = document.getElementById('all-contacts-table');
+            allContactsTable.innerHTML = '';
+            allContacts.forEach(contact => addContactToTable(contact, 'all-contacts-table'));
+            
+            performSearch();
+        }
+
+        addInfoForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return alert("Please log in first.");
+
+            const infoData = {
+                title: document.getElementById('info-title').value,
+                category: document.getElementById('info-category').value,
+                fullContent: document.getElementById('info-category').value === 'text' ? document.getElementById('info-content').value : document.getElementById('info-link').value,
+                date: new Date().toLocaleDateString()
+            };
+
+            if (editingDocId) {
+                db.collection('users').doc(user.uid).collection('informations').doc(editingDocId).update(infoData)
+                    .then(() => {
+                        alert('Information updated successfully!');
+                        resetAddInfoForm();
+                        fetchDataFromFirestore();
+                    }).catch(err => console.error(err));
+            } else {
+                try {
+                    const newId = await getNextId('infoCounter');
+                    infoData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+                    await db.collection('users').doc(user.uid).collection('informations').doc(String(newId)).set(infoData);
+                    alert('Information added successfully! New UID: ' + newId);
+                    resetAddInfoForm();
+                    fetchDataFromFirestore();
+                } catch (error) {
+                    console.error("Error adding information: ", error);
+                    alert("Failed to add information.");
+                }
+            }
+        });
+
+        addContactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return alert("Please log in first.");
+
+            const phoneInputs = document.querySelectorAll('.contact-phone');
+            const phoneNumbers = Array.from(phoneInputs).map(input => input.value).filter(value => value.trim() !== '');
+
+            const socialInputs = document.querySelectorAll('.contact-social');
+            const socialLinks = Array.from(socialInputs).map(input => input.value).filter(value => value.trim() !== '');
+
+            const contactData = {
+                name: document.getElementById('contact-name').value,
+                phone: phoneNumbers,
+                email: document.getElementById('contact-email').value,
+                address: document.getElementById('contact-address').value,
+                socialLinks: socialLinks
+            };
+
+            if (editingDocId) {
+                db.collection('users').doc(user.uid).collection('contacts').doc(editingDocId).update(contactData)
+                    .then(() => {
+                        alert('Contact updated successfully!');
+                        resetAddContactForm();
+                        fetchDataFromFirestore();
+                    }).catch(err => console.error(err));
+            } else {
+                try {
+                    const newId = await getNextId('contactCounter');
+                    contactData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+                    await db.collection('users').doc(user.uid).collection('contacts').doc(String(newId)).set(contactData);
+                    alert('Contact added successfully! New UID: ' + newId);
+                    resetAddContactForm();
+                    fetchDataFromFirestore();
+                } catch (error) {
+                     console.error("Error adding contact: ", error);
+                     alert("Failed to add contact.");
+                }
+            }
+        });
+
+
+        // =========================================================================
+        // ======================= UI & HELPER FUNCTIONS =======================
+        // =========================================================================
+        
+        sidebarToggle.addEventListener('click', () => sidebar.classList.toggle('sidebar-open'));
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            themeToggle.innerHTML = document.body.classList.contains('dark-mode') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+        
+        function resetAddInfoForm() {
+            editingDocId = null;
+            document.querySelector('#add-info-page h2').textContent = 'Add New Information';
+            addInfoForm.querySelector('button[type="submit"]').textContent = 'Add Information';
+            addInfoForm.reset();
+            infoCategory.dispatchEvent(new Event('change'));
+        }
+
+        function resetAddContactForm() {
+            editingDocId = null;
+            document.querySelector('#add-contact-page h2').textContent = 'Add New Contact';
+            addContactForm.querySelector('button[type="submit"]').textContent = 'Add Contact';
+            addContactForm.reset();
+            phoneNumbersContainer.innerHTML = `
+                <div class="phone-input-group">
+                    <input type="tel" class="contact-phone" placeholder="Enter phone number" required>
+                    <button type="button" class="add-phone-btn btn-3d">+</button>
+                </div>`;
+            socialLinksContainer.innerHTML = `
+                <div class="social-input-group">
+                    <input type="url" class="contact-social" placeholder="Enter social media link">
+                    <button type="button" class="add-social-btn btn-3d">+</button>
+                </div>`;
+        }
+        
+        phoneNumbersContainer.addEventListener('click', function(e) {
+            if (e.target.classList.contains('add-phone-btn')) {
+                const newPhoneGroup = document.createElement('div');
+                newPhoneGroup.className = 'phone-input-group';
+                newPhoneGroup.innerHTML = `
+                    <input type="tel" class="contact-phone" placeholder="Enter another phone number">
+                    <button type="button" class="remove-phone-btn btn-3d">-</button>
+                `;
+                phoneNumbersContainer.appendChild(newPhoneGroup);
+            }
+            if (e.target.classList.contains('remove-phone-btn')) {
+                e.target.parentElement.remove();
+            }
+        });
+
+        socialLinksContainer.addEventListener('click', function(e) {
+            if (e.target.classList.contains('add-social-btn')) {
+                const newSocialGroup = document.createElement('div');
+                newSocialGroup.className = 'social-input-group';
+                newSocialGroup.innerHTML = `
+                    <input type="url" class="contact-social" placeholder="Enter another social link">
+                    <button type="button" class="remove-social-btn btn-3d">-</button>
+                `;
+                socialLinksContainer.appendChild(newSocialGroup);
+            }
+            if (e.target.classList.contains('remove-social-btn')) {
+                e.target.parentElement.remove();
+            }
+        });
+
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                resetAddInfoForm();
+                resetAddContactForm();
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                pageContents.forEach(page => page.style.display = 'none');
+                document.getElementById(this.dataset.page + '-page').style.display = 'block';
+                if (window.innerWidth < 992) sidebar.classList.remove('sidebar-open');
+            });
+        });
+        
+        infoCategory.addEventListener('change', function() {
+            textUploadGroup.style.display = this.value === 'text' ? 'block' : 'none';
+            linkUploadGroup.style.display = this.value === 'link' ? 'block' : 'none';
+        });
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const category = this.dataset.category;
+                document.querySelectorAll('#all-info-table tr').forEach(row => {
+                    row.style.display = (category === 'all' || row.dataset.category === category) ? '' : 'none';
+                });
+            });
+        });
+
+        searchButton.addEventListener('click', performSearch);
+        searchKeyword.addEventListener('keyup', e => e.key === 'Enter' && performSearch());
+        closeInfoModalBtn.addEventListener('click', () => infoModal.style.display = 'none');
+        window.addEventListener('click', e => {
+            if (e.target === infoModal) infoModal.style.display = 'none';
+        });
+
+        function updateDashboardTables() {
+            const recentInfoTable = document.getElementById('recent-info-table');
+            const recentContactsTable = document.getElementById('recent-contacts-table');
+            recentInfoTable.innerHTML = '';
+            recentContactsTable.innerHTML = '';
+            
+            const recentInfo = allInformation.slice(0, 5);
+            recentInfo.forEach(info => addInfoToTable(info, 'recent-info-table'));
+
+            const recentContacts = allContacts.slice(0, 5);
+            recentContacts.forEach(contact => addContactToDashboardTable(contact, 'recent-contacts-table'));
+        }
+        
+        function addInfoToTable(info, tableBodyId) {
+            const tableBody = document.getElementById(tableBodyId);
+            const row = tableBody.insertRow();
+            row.dataset.category = info.category;
+            row.innerHTML = `<td data-label="UID">${info.id}</td><td data-label="Title">${info.title}</td><td data-label="Category">${getCategoryName(info.category)}</td><td data-label="File"><button class="open-btn" onclick="openInfoModal('${info.id}')">Open</button></td><td data-label="Date Added">${info.date}</td><td data-label="Actions" class="action-buttons"><button class="edit-btn" onclick="editInfo('${info.id}')"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteInfo('${info.id}')"><i class="fas fa-trash"></i></button></td>`;
+        }
+
+        function addContactToTable(contact, tableBodyId) {
+            const tableBody = document.getElementById(tableBodyId);
+            const row = tableBody.insertRow();
+            const contactDate = contact.createdAt ? new Date(contact.createdAt.seconds * 1000).toLocaleDateString() : 'N/A';
+            row.innerHTML = `
+                <td data-label="Name">${contact.name}</td>
+                <td data-label="Address">${contact.address || 'N/A'}</td>
+                <td data-label="Date">${contactDate}</td>
+                <td data-label="File"><button class="open-btn" onclick="openContactInfo('${contact.id}')">Open</button></td>
+                <td data-label="Actions" class="action-buttons">
+                    <button class="edit-btn" onclick="editContact('${contact.id}')"><i class="fas fa-edit"></i></button>
+                    <button class="delete-btn" onclick="deleteContact('${contact.id}')"><i class="fas fa-trash"></i></button>
+                </td>`;
+        }
+
+        function addContactToDashboardTable(contact, tableBodyId) {
+            const tableBody = document.getElementById(tableBodyId);
+            const row = tableBody.insertRow();
+            const phoneNumbers = Array.isArray(contact.phone) ? contact.phone.join(', ') : (contact.phone || 'N/A');
+            row.innerHTML = `<td data-label="Name">${contact.name}</td><td data-label="Phone Number">${phoneNumbers}</td><td data-label="Actions" class="action-buttons"><button class="open-btn" onclick="openContactInfo('${contact.id}')"><i class="fas fa-eye"></i> View</button><button class="edit-btn" onclick="editContact('${contact.id}')"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteContact('${contact.id}')"><i class="fas fa-trash"></i></button></td>`;
+        }
+        
+        function getCategoryName(value) {
+            const category = categories.find(c => c.value === value);
+            return category ? category.name : value;
+        }
+        
+        function updateCounts() {
+            const statCounts = document.querySelectorAll('.stat-card .count');
+            statCounts[0].textContent = allInformation.length;
+            statCounts[1].textContent = allInformation.filter(info => info.category === 'text').length;
+            statCounts[2].textContent = allInformation.filter(info => info.category === 'link').length;
+            statCounts[3].textContent = allContacts.length;
+        }
+        
+        function performSearch() {
+            const category = searchCategory.value;
+            const keyword = searchKeyword.value.toLowerCase();
+            const resultsThead = document.getElementById('search-results-thead');
+            const resultsTbody = document.getElementById('search-results-tbody');
+            resultsThead.innerHTML = '';
+            resultsTbody.innerHTML = '';
+            
+            resultsThead.innerHTML = `<tr><th>UID/ID</th><th>Title/Name</th><th>Category</th><th>Details</th><th>Date</th><th>Actions</th></tr>`;
+            
+            let combinedResults = [];
+
+            if (category === 'all' || category === 'text' || category === 'link') {
+                const infoResults = allInformation.filter(info => 
+                    (category === 'all' || info.category === category) && 
+                    (info.id.toLowerCase().includes(keyword) || info.title.toLowerCase().includes(keyword))
+                );
+                infoResults.forEach(info => combinedResults.push({type: 'info', data: info}));
+            }
+
+            if (category === 'all' || category === 'contacts') {
+                const contactResults = allContacts.filter(contact => {
+                    const phoneString = Array.isArray(contact.phone) ? contact.phone.join(' ') : (contact.phone || '');
+                    return contact.name.toLowerCase().includes(keyword) || 
+                           contact.id.toLowerCase().includes(keyword) ||
+                           phoneString.includes(keyword) || 
+                           (contact.email && contact.email.toLowerCase().includes(keyword));
+                });
+                contactResults.forEach(contact => combinedResults.push({type: 'contact', data: contact}));
+            }
+            
+            combinedResults.sort((a, b) => {
+                const dateA = a.data.createdAt ? a.data.createdAt.seconds : 0;
+                const dateB = b.data.createdAt ? b.data.createdAt.seconds : 0;
+                return dateB - dateA;
+            });
+
+            if (combinedResults.length > 0) {
+                combinedResults.forEach(result => {
+                    const row = resultsTbody.insertRow();
+                    if (result.type === 'info') {
+                        const info = result.data;
+                        row.innerHTML = `<td data-label="UID">${info.id}</td><td data-label="Title/Name">${info.title}</td><td data-label="Category">${getCategoryName(info.category)}</td><td data-label="Details"><button class="open-btn" onclick="openInfoModal('${info.id}')">View</button></td><td data-label="Date">${info.date}</td><td data-label="Actions" class="action-buttons"><button class="edit-btn" onclick="editInfo('${info.id}')"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteInfo('${info.id}')"><i class="fas fa-trash"></i></button></td>`;
+                    } else { // contact
+                        const contact = result.data;
+                        const contactDate = contact.createdAt ? new Date(contact.createdAt.seconds * 1000).toLocaleDateString() : 'N/A';
+                        row.innerHTML = `<td data-label="UID">${contact.id}</td><td data-label="Title/Name">${contact.name}</td><td data-label="Category">Contact</td><td data-label="Details"><button class="open-btn" onclick="openContactInfo('${contact.id}')">View</button></td><td data-label="Date">${contactDate}</td><td data-label="Actions" class="action-buttons"><button class="edit-btn" onclick="editContact('${contact.id}')"><i class="fas fa-edit"></i></button><button class="delete-btn" onclick="deleteContact('${contact.id}')"><i class="fas fa-trash"></i></button></td>`;
+                    }
+                });
+            } else {
+                resultsTbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No results found</td></tr>';
+            }
+        }
+        
+        window.openInfoModal = function(docId) {
+            const info = allInformation.find(item => item.id === docId);
+            if (!info) return;
+            infoModalHeader.innerHTML = `<h2>${info.title}</h2>`;
+            if (info.category === 'text') {
+                infoModalBody.textContent = info.fullContent;
+            } else if (info.category === 'link') {
+                infoModalBody.innerHTML = `<div class="link-container"><span>${info.fullContent}</span><button class="copy-btn" id="copy-link-btn">Copy</button></div>`;
+                document.getElementById('copy-link-btn').addEventListener('click', function() {
+                    navigator.clipboard.writeText(info.fullContent).then(() => { this.textContent = 'Copied!'; setTimeout(() => this.textContent = 'Copy', 2000); });
+                });
+            }
+            infoModal.style.display = 'flex';
+        }
+
+        window.openContactInfo = function(docId) {
+            const contact = allContacts.find(c => c.id === docId);
+            if (!contact) return;
+            
+            const phoneNumbers = Array.isArray(contact.phone) && contact.phone.length > 0 ? contact.phone.join(', ') : 'Not provided';
+            
+            let socialLinksHtml = 'Not provided';
+            if (Array.isArray(contact.socialLinks) && contact.socialLinks.length > 0) {
+                socialLinksHtml = '<ul>';
+                contact.socialLinks.forEach(link => {
+                    socialLinksHtml += `<li><a href="${link}" target="_blank">${link}</a></li>`;
+                });
+                socialLinksHtml += '</ul>';
+            }
+
+            infoModalHeader.innerHTML = `<h2>${contact.name}</h2>`;
+            infoModalBody.innerHTML = `
+                <p><strong>Phone:</strong> ${phoneNumbers}</p>
+                <p><strong>Email:</strong> ${contact.email || 'Not provided'}</p>
+                <p><strong>Address:</strong> ${contact.address || 'Not provided'}</p>
+                <p><strong>Social Links:</strong></p>
+                ${socialLinksHtml}`;
+            infoModal.style.display = 'flex';
+        }
+
+        // ======================================================
+        // ============== FIXED EDIT FUNCTIONS ==================
+        // ======================================================
+        window.editInfo = function(docId) {
+            const infoToEdit = allInformation.find(item => item.id === docId);
+            if (!infoToEdit) return;
+            
+            // 1. Programmatically click the link to switch to the 'add-info' page.
+            // This will also trigger the form reset logic, clearing any previous state.
+            document.querySelector('a[data-page="add-info"]').click();
+
+            // 2. NOW, set the editingDocId. This happens *after* the reset.
+            editingDocId = docId;
+            
+            // 3. Update UI text and populate the form with the data to be edited.
+            document.querySelector('#add-info-page h2').textContent = 'Edit Information';
+            addInfoForm.querySelector('button[type="submit"]').textContent = 'Update Information';
+            
+            document.getElementById('info-title').value = infoToEdit.title;
+            infoCategory.value = infoToEdit.category;
+            infoCategory.dispatchEvent(new Event('change'));
+            if (infoToEdit.category === 'text') {
+                document.getElementById('info-content').value = infoToEdit.fullContent;
+            } else if (infoToEdit.category === 'link') {
+                document.getElementById('info-link').value = infoToEdit.fullContent;
+            }
+        }
+        
+        window.editContact = function(docId) {
+            const contactToEdit = allContacts.find(c => c.id === docId);
+            if (!contactToEdit) return;
+            
+            // 1. Switch to the page, which also resets the form.
+            document.querySelector('a[data-page="add-contact"]').click();
+
+            // 2. Set the ID for editing *after* the reset.
+            editingDocId = docId;
+            
+            // 3. Update UI and populate the form.
+            document.querySelector('#add-contact-page h2').textContent = 'Edit Contact';
+            addContactForm.querySelector('button[type="submit"]').textContent = 'Update Contact';
+            
+            document.getElementById('contact-name').value = contactToEdit.name;
+            document.getElementById('contact-email').value = contactToEdit.email;
+            document.getElementById('contact-address').value = contactToEdit.address;
+
+            // Populate phone numbers
+            phoneNumbersContainer.innerHTML = '';
+            const phoneNumbers = Array.isArray(contactToEdit.phone) ? contactToEdit.phone : [];
+            if (phoneNumbers.length > 0) {
+                phoneNumbers.forEach((number, index) => {
+                    const phoneGroup = document.createElement('div');
+                    phoneGroup.className = 'phone-input-group';
+                    const buttonHtml = index === 0 ? `<button type="button" class="add-phone-btn btn-3d">+</button>` : `<button type="button" class="remove-phone-btn btn-3d">-</button>`;
+                    phoneGroup.innerHTML = `<input type="tel" class="contact-phone" value="${number}" ${index === 0 ? 'required' : ''}> ${buttonHtml}`;
+                    phoneNumbersContainer.appendChild(phoneGroup);
+                });
+            } else {
+                 phoneNumbersContainer.innerHTML = `<div class="phone-input-group"><input type="tel" class="contact-phone" placeholder="Enter phone number" required><button type="button" class="add-phone-btn btn-3d">+</button></div>`;
+            }
+
+            // Populate social links
+            socialLinksContainer.innerHTML = '';
+            const socialLinks = Array.isArray(contactToEdit.socialLinks) ? contactToEdit.socialLinks : [];
+             if (socialLinks.length > 0) {
+                socialLinks.forEach((link, index) => {
+                    const socialGroup = document.createElement('div');
+                    socialGroup.className = 'social-input-group';
+                    const buttonHtml = index === 0 ? `<button type="button" class="add-social-btn btn-3d">+</button>` : `<button type="button" class="remove-social-btn btn-3d">-</button>`;
+                    socialGroup.innerHTML = `<input type="url" class="contact-social" value="${link}"> ${buttonHtml}`;
+                    socialLinksContainer.appendChild(socialGroup);
+                });
+            } else {
+                 socialLinksContainer.innerHTML = `<div class="social-input-group"><input type="url" class="contact-social" placeholder="Enter social media link"><button type="button" class="add-social-btn btn-3d">+</button></div>`;
+            }
+        }
+        
+        window.deleteInfo = function(docId) {
+            if (confirm('Are you sure you want to delete this information?')) {
+                const user = auth.currentUser;
+                if(!user) return;
+                db.collection('users').doc(user.uid).collection('informations').doc(docId).delete()
+                    .then(() => {
+                        alert('Information deleted successfully!');
+                        fetchDataFromFirestore();
+                    })
+                    .catch(err => console.error(err));
+            }
+        }
+        
+        window.deleteContact = function(docId) {
+            if (confirm('Are you sure you want to delete this contact?')) {
+                const user = auth.currentUser;
+                if(!user) return;
+                db.collection('users').doc(user.uid).collection('contacts').doc(docId).delete()
+                    .then(() => {
+                        alert('Contact deleted successfully!');
+                        fetchDataFromFirestore();
+                    })
+                    .catch(err => console.error(err));
+            }
+        }
+    });
+</script>
+</body>
+</html>
